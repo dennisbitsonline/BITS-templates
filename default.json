@@ -1,0 +1,43 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": [
+    "config:recommended",
+    ":disableRateLimiting",
+    ":automergePatch",
+    ":semanticCommitTypeAll(chore)",
+    "schedule:automergeDaily",
+    ":dependencyDashboardApproval",
+    "abandonments:recommended",
+    "docker:pinDigests"
+  ],
+  "dependencyDashboard": {
+    "enabled": true
+  },
+  "labels": [
+    "renovate"
+  ],
+  "timezone": "Europe/Amsterdam",
+  "prHourlyLimit": 2,
+  "prConcurrentLimit": 5,
+  "schedule": [
+    "before 5am on monday"
+  ],
+  "packageRules": [
+    {
+      "matchDatasources": [
+        "docker"
+      ],
+      "groupName": "docker images",
+      "pinDigests": true
+    },
+    {
+      "matchDatasources": [
+        "github-actions"
+      ],
+      "groupName": "GitHub Actions",
+      "matchPackageNames": [
+        "/actions//"
+      ]
+    }
+  ]
+}
